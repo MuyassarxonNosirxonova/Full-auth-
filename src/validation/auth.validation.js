@@ -30,5 +30,24 @@ const authLoginSchema = Joi.object({
 		'any.required': 'Parol kiritilishi shart',
 	}),
 })
+const  verifyOtpSchema=Joi.object({
+	email:Joi.string().email().required().messages({
+		'string.email': 'Email formatda bolishi shart',
+		'any.required': 'Email kiritilishi shart'
+	}),
+	otp:Joi.string().length(6).pattern(/^\d+$/).required().messages({
+		'string.length': 'OTP 6ta raqamdan tashkil topgan bolishi kerak',
+		'string.pattern.base': 'OTP faqat raqamlardan tashkil topgan bolishi shart',
+		'any.required':'OTP kiritilishi shart'
+	})
+})
 
-export { authRegisterSchema, authLoginSchema }
+const resendOtpSchema=Joi.object({
+	email:Joi.string().email().required().messages({
+		'string.email':'Email formati notogri',
+		'any.required': 'Email kiritilishi shart'
+	})
+})
+
+
+export { authRegisterSchema, authLoginSchema,verifyOtpSchema,resendOtpSchema }
